@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="people-outline" class="header-icon"></ion-icon>
+      TÉCNICOS
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="list-content">
+  <div class="list-container">
+
+    <p class="section-label">// EQUIPE TÉCNICA — {{ tecnicos.length }} TÉCNICO(S)</p>
+
+    <!-- Estado vazio -->
+    <div class="empty-state" *ngIf="tecnicos.length === 0">
+      <ion-icon name="people-outline"></ion-icon>
+      <p>Nenhum técnico cadastrado.</p>
+      <span>Cadastre um técnico para começar.</span>
+    </div>
+
+    <!-- Lista de técnicos -->
+    <div class="tecnico-card" *ngFor="let t of tecnicos">
+      <div class="card-header-row">
+        <span class="tecnico-id">#{{ t.id }}</span>
+        <ion-badge [class]="t.situacao === 'Ativo' ? 'status-ativo' : 'status-inativo'">
+          {{ t.situacao }}
+        </ion-badge>
+      </div>
+
+      <h3 class="tecnico-nome">{{ t.nome }}</h3>
+
+      <div class="tecnico-info">
+        <div class="info-row">
+          <ion-icon name="hardware-chip-outline"></ion-icon>
+          <span>{{ t.especialidade }}</span>
+        </div>
+        <div class="info-row">
+          <ion-icon name="call-outline"></ion-icon>
+          <span>{{ t.contato }}</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <ion-button size="small" class="bat-danger" (click)="excluir(t.id)">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Excluir
+        </ion-button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,93 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="stats-chart-outline" class="header-icon"></ion-icon>
+      PAINEL DA CENTRAL
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="resumo-content">
+  <div class="resumo-container">
+
+    <!-- Total geral -->
+    <div class="total-box">
+      <div class="total-circle">
+        <span class="total-number">{{ resumo.total }}</span>
+      </div>
+      <span class="total-label">TOTAL DE CHAMADOS</span>
+    </div>
+
+    <!-- Seção: Por Status -->
+    <p class="section-title">
+      <ion-icon name="radio-button-on-outline"></ion-icon>
+      STATUS DOS CHAMADOS
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-card status-aberto-card">
+        <span class="stat-value">{{ resumo.abertos }}</span>
+        <span class="stat-name">ABERTOS</span>
+        <div class="stat-bar">
+          <div class="stat-bar-fill" [style.width.%]="resumo.total ? (resumo.abertos / resumo.total * 100) : 0"></div>
+        </div>
+      </div>
+
+      <div class="stat-card status-atendimento-card">
+        <span class="stat-value">{{ resumo.emAtendimento }}</span>
+        <span class="stat-name">EM ATENDIMENTO</span>
+        <div class="stat-bar">
+          <div class="stat-bar-fill atendimento" [style.width.%]="resumo.total ? (resumo.emAtendimento / resumo.total * 100) : 0"></div>
+        </div>
+      </div>
+
+      <div class="stat-card status-concluido-card">
+        <span class="stat-value">{{ resumo.concluidos }}</span>
+        <span class="stat-name">CONCLUÍDOS</span>
+        <div class="stat-bar">
+          <div class="stat-bar-fill concluido" [style.width.%]="resumo.total ? (resumo.concluidos / resumo.total * 100) : 0"></div>
+        </div>
+      </div>
+
+      <div class="stat-card status-cancelado-card">
+        <span class="stat-value">{{ resumo.cancelados }}</span>
+        <span class="stat-name">CANCELADOS</span>
+        <div class="stat-bar">
+          <div class="stat-bar-fill cancelado" [style.width.%]="resumo.total ? (resumo.cancelados / resumo.total * 100) : 0"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seção: Por Prioridade -->
+    <p class="section-title">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      POR PRIORIDADE
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-card prioridade-card baixa">
+        <span class="stat-value">{{ resumo.baixa }}</span>
+        <span class="stat-name">BAIXA</span>
+      </div>
+
+      <div class="stat-card prioridade-card media">
+        <span class="stat-value">{{ resumo.media }}</span>
+        <span class="stat-name">MÉDIA</span>
+      </div>
+
+      <div class="stat-card prioridade-card alta">
+        <span class="stat-value">{{ resumo.alta }}</span>
+        <span class="stat-name">ALTA</span>
+      </div>
+
+      <div class="stat-card prioridade-card urgente">
+        <span class="stat-value">{{ resumo.urgente }}</span>
+        <span class="stat-name">URGENTE</span>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

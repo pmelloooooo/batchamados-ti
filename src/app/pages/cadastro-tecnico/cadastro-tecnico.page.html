@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="person-add-outline" class="header-icon"></ion-icon>
+      NOVO TÉCNICO
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content">
+  <div class="form-container">
+
+    <p class="section-label">// CADASTRO DE TÉCNICO</p>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="person-outline"></ion-icon> NOME DO TÉCNICO *
+      </label>
+      <ion-input [(ngModel)]="nome" placeholder="Nome completo do técnico" fill="outline" class="bat-input"></ion-input>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="hardware-chip-outline"></ion-icon> ESPECIALIDADE *
+      </label>
+      <ion-select [(ngModel)]="especialidade" placeholder="Selecione a especialidade" interface="action-sheet" class="bat-select">
+        <ion-select-option *ngFor="let e of especialidades" [value]="e">{{ e }}</ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="call-outline"></ion-icon> CONTATO *
+      </label>
+      <ion-input [(ngModel)]="contato" placeholder="Telefone ou e-mail" fill="outline" class="bat-input"></ion-input>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="toggle-outline"></ion-icon> SITUAÇÃO
+      </label>
+      <ion-select [(ngModel)]="situacao" interface="action-sheet" class="bat-select">
+        <ion-select-option value="Ativo">Ativo</ion-select-option>
+        <ion-select-option value="Inativo">Inativo</ion-select-option>
+      </ion-select>
+    </div>
+
+    <ion-button expand="block" class="bat-gold save-btn" (click)="salvar()">
+      <ion-icon name="person-add-outline" slot="start"></ion-icon>
+      CADASTRAR TÉCNICO
+    </ion-button>
+
+  </div>
+</ion-content>

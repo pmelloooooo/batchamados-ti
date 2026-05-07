@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-chamados" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="document-text-outline" class="header-icon"></ion-icon>
+      DETALHES
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detail-content">
+  <div class="detail-container" *ngIf="chamado">
+
+    <!-- Cabeçalho com ID e badges -->
+    <div class="detail-header">
+      <span class="chamado-id">CHAMADO #{{ chamado.id }}</span>
+      <div class="badges">
+        <ion-badge [class]="getPrioridadeClass(chamado.prioridade)">{{ chamado.prioridade }}</ion-badge>
+        <ion-badge [class]="getStatusClass(chamado.status)">{{ chamado.status }}</ion-badge>
+      </div>
+    </div>
+
+    <h2 class="chamado-titulo">{{ chamado.titulo }}</h2>
+
+    <!-- Informações detalhadas -->
+    <div class="detail-grid">
+      <div class="detail-item">
+        <label><ion-icon name="person-outline"></ion-icon> SOLICITANTE</label>
+        <span>{{ chamado.solicitante }}</span>
+      </div>
+
+      <div class="detail-item">
+        <label><ion-icon name="business-outline"></ion-icon> SETOR</label>
+        <span>{{ chamado.setor || '—' }}</span>
+      </div>
+
+      <div class="detail-item full-width">
+        <label><ion-icon name="chatbox-ellipses-outline"></ion-icon> DESCRIÇÃO</label>
+        <span>{{ chamado.descricao }}</span>
+      </div>
+
+      <div class="detail-item">
+        <label><ion-icon name="calendar-outline"></ion-icon> DATA DE ABERTURA</label>
+        <span>{{ chamado.dataAbertura }}</span>
+      </div>
+
+      <div class="detail-item">
+        <label><ion-icon name="construct-outline"></ion-icon> TÉCNICO</label>
+        <span>{{ chamado.tecnico }}</span>
+      </div>
+
+      <div class="detail-item full-width" *ngIf="chamado.observacao">
+        <label><ion-icon name="reader-outline"></ion-icon> OBSERVAÇÃO</label>
+        <span>{{ chamado.observacao }}</span>
+      </div>
+    </div>
+
+    <!-- Botões de ação -->
+    <div class="detail-actions">
+      <ion-button expand="block" class="bat-gold" (click)="atualizarStatus()">
+        <ion-icon name="sync-outline" slot="start"></ion-icon>
+        ATUALIZAR STATUS
+      </ion-button>
+      <ion-button expand="block" class="bat-primary" (click)="voltar()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        VOLTAR
+      </ion-button>
+    </div>
+
+  </div>
+
+  <!-- Caso o chamado não seja encontrado -->
+  <div class="empty-state" *ngIf="!chamado">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <p>Chamado não encontrado.</p>
+  </div>
+</ion-content>

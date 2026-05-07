@@ -1,0 +1,69 @@
+<ion-content class="login-content" [fullscreen]="true">
+  <div class="login-container">
+
+    <!-- Símbolo genérico de morcego / sinal -->
+    <div class="bat-logo">
+      <div class="bat-symbol">
+        <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 5 C55 5, 40 15, 20 10 C25 25, 30 30, 35 35 C40 30, 50 28, 55 30 L60 35 L65 30 C70 28, 80 30, 85 35 C90 30, 95 25, 100 10 C80 15, 65 5, 60 5Z"
+                fill="#d4a017" stroke="#f0c040" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="logo-glow"></div>
+    </div>
+
+    <!-- Título -->
+    <h1 class="app-title">BatSinal TI</h1>
+    <p class="app-subtitle">Central de Chamados Técnicos</p>
+
+    <!-- Indicador de status -->
+    <div class="status-bar">
+      <span class="bat-indicator">SISTEMA ONLINE</span>
+    </div>
+
+    <!-- Formulário de Login -->
+    <div class="login-form">
+      <div class="input-group">
+        <label class="input-label">
+          <ion-icon name="person-outline"></ion-icon>
+          IDENTIFICAÇÃO
+        </label>
+        <ion-input
+          [(ngModel)]="usuario"
+          placeholder="Digite seu usuário"
+          type="text"
+          class="bat-input"
+          fill="outline">
+        </ion-input>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          CÓDIGO DE ACESSO
+        </label>
+        <ion-input
+          [(ngModel)]="senha"
+          placeholder="Digite sua senha"
+          type="password"
+          class="bat-input"
+          fill="outline">
+        </ion-input>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="bat-gold login-btn"
+        (click)="login()">
+        <ion-icon name="flash-outline" slot="start"></ion-icon>
+        Acessar Batcomputador
+      </ion-button>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="login-footer">
+      <p class="footer-text">v1.0.0 // PROTOCOLO SEGURO</p>
+      <div class="scan-line"></div>
+    </div>
+  </div>
+</ion-content>

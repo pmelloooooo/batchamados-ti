@@ -1,0 +1,119 @@
+/**
+ * BatSinal TI — Tema Batcomputador
+ * Cores escuras com destaque em azul profundo e amarelo/dourado
+ */
+
+:root {
+  /* Cores primárias do Batcomputador */
+  --ion-color-primary: #1a3a5c;
+  --ion-color-primary-rgb: 26, 58, 92;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #143050;
+  --ion-color-primary-tint: #2e4d6c;
+
+  /* Accent dourado */
+  --ion-color-secondary: #d4a017;
+  --ion-color-secondary-rgb: 212, 160, 23;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #bb8d14;
+  --ion-color-secondary-tint: #d8aa2e;
+
+  /* Cores de suporte */
+  --ion-color-tertiary: #0e4d92;
+  --ion-color-tertiary-rgb: 14, 77, 146;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0c4480;
+  --ion-color-tertiary-tint: #265f9d;
+
+  --ion-color-success: #2fdf75;
+  --ion-color-success-rgb: 47, 223, 117;
+  --ion-color-success-contrast: #000000;
+  --ion-color-success-contrast-rgb: 0, 0, 0;
+  --ion-color-success-shade: #29c467;
+  --ion-color-success-tint: #44e283;
+
+  --ion-color-warning: #ffc409;
+  --ion-color-warning-rgb: 255, 196, 9;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ac08;
+  --ion-color-warning-tint: #ffca22;
+
+  --ion-color-danger: #ff4961;
+  --ion-color-danger-rgb: 255, 73, 97;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #e04055;
+  --ion-color-danger-tint: #ff5b71;
+
+  --ion-color-dark: #0a0a14;
+  --ion-color-dark-rgb: 10, 10, 20;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #080812;
+  --ion-color-dark-tint: #1a1a2e;
+
+  --ion-color-medium: #3a3a5c;
+  --ion-color-medium-rgb: 58, 58, 92;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #333351;
+  --ion-color-medium-tint: #4e4e6c;
+
+  --ion-color-light: #c0c8d8;
+  --ion-color-light-rgb: 192, 200, 216;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #a9b0be;
+  --ion-color-light-tint: #c6cedc;
+}
+
+/* ============================================
+   FORÇAR DARK MODE SEMPRE (Batcomputador)
+   ============================================ */
+body {
+  --ion-background-color: #0a0a14;
+  --ion-background-color-rgb: 10, 10, 20;
+  --ion-text-color: #c0c8d8;
+  --ion-text-color-rgb: 192, 200, 216;
+  --ion-border-color: #1a1a2e;
+
+  --ion-color-step-50: #111124;
+  --ion-color-step-100: #18182e;
+  --ion-color-step-150: #1f1f38;
+  --ion-color-step-200: #262642;
+  --ion-color-step-250: #2d2d4c;
+  --ion-color-step-300: #343456;
+  --ion-color-step-350: #3b3b60;
+  --ion-color-step-400: #42426a;
+  --ion-color-step-450: #494974;
+  --ion-color-step-500: #50507e;
+  --ion-color-step-550: #5a5a88;
+  --ion-color-step-600: #656592;
+  --ion-color-step-650: #70709c;
+  --ion-color-step-700: #7b7ba6;
+  --ion-color-step-750: #8686b0;
+  --ion-color-step-800: #9191ba;
+  --ion-color-step-850: #9c9cc4;
+  --ion-color-step-900: #a7a7ce;
+  --ion-color-step-950: #b2b2d8;
+
+  --ion-toolbar-background: #0d0d1a;
+  --ion-toolbar-border-color: #1a3a5c;
+  --ion-toolbar-color: #d4a017;
+
+  --ion-item-background: #0f0f1e;
+  --ion-card-background: #0f0f1e;
+
+  --ion-tab-bar-background: #0d0d1a;
+  --ion-tab-bar-border-color: #1a3a5c;
+  --ion-tab-bar-color: #8686b0;
+  --ion-tab-bar-color-selected: #d4a017;
+}
+
+ion-content {
+  --background: #0a0a14;
+}

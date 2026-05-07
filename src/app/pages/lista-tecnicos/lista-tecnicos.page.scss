@@ -1,0 +1,128 @@
+.list-content {
+  --background: #0a0a14;
+}
+
+.list-container {
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header-icon {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6a7080;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+
+  ion-icon {
+    font-size: 64px;
+    color: #1a3a5c;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: #6a7080;
+    letter-spacing: 1px;
+  }
+
+  span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #3a3a5c;
+    letter-spacing: 1px;
+  }
+}
+
+.tecnico-card {
+  background: rgba(15, 15, 30, 0.8);
+  border: 1px solid rgba(26, 58, 92, 0.4);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(30, 111, 194, 0.5);
+    box-shadow: 0 0 15px rgba(26, 58, 92, 0.3);
+  }
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.tecnico-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #1e6fc2;
+  letter-spacing: 1px;
+}
+
+.tecnico-nome {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #c0c8d8;
+  letter-spacing: 0.5px;
+  margin: 0 0 10px;
+}
+
+.tecnico-info {
+  margin-bottom: 12px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+
+  ion-icon {
+    font-size: 14px;
+    color: #6a7080;
+    flex-shrink: 0;
+  }
+
+  span {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: #8a8a9a;
+  }
+}
+
+.card-actions {
+  padding-top: 10px;
+  border-top: 1px solid rgba(26, 58, 92, 0.2);
+
+  ion-button {
+    font-size: 11px;
+    height: 34px;
+  }
+}
+
+/* Status badges para técnicos */
+.status-ativo {
+  --background: #1a4a2a;
+  color: #2fdf75;
+}
+
+.status-inativo {
+  --background: #4a1a1a;
+  color: #ff4961;
+}

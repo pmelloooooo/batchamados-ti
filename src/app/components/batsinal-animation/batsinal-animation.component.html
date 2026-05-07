@@ -1,0 +1,34 @@
+<div class="batsinal-overlay">
+  <!-- Feixe de luz / holofote -->
+  <div class="light-beam"></div>
+
+  <!-- Partículas de poeira no feixe -->
+  <div class="particles">
+    <span *ngFor="let p of [1,2,3,4,5,6,7,8,9,10,11,12]" class="particle"></span>
+  </div>
+
+  <!-- Símbolo genérico de morcego no topo do feixe -->
+  <div class="bat-signal-icon">
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" class="bat-svg">
+      <path d="M100 10 C92 10, 70 25, 30 15 C40 40, 50 50, 60 58
+               C68 50, 85 46, 93 50 L100 60 L107 50
+               C115 46, 132 50, 140 58 C150 50, 160 40, 170 15
+               C130 25, 108 10, 100 10Z"
+            fill="#d4a017" stroke="#f0c040" stroke-width="2"/>
+    </svg>
+    <div class="signal-glow"></div>
+  </div>
+
+  <!-- Textos -->
+  <div class="batsinal-text">
+    <h1 class="batsinal-title">BATSINAL ACIONADO!</h1>
+    <p class="batsinal-subtitle">Seu chamado foi enviado para a central de TI.</p>
+  </div>
+
+  <!-- Círculos pulsantes do sinal -->
+  <div class="signal-rings">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+  </div>
+</div>

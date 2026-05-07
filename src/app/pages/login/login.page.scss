@@ -1,0 +1,179 @@
+.login-content {
+  --background: #0a0a14;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+
+  /* Grid de fundo estilo terminal */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      linear-gradient(rgba(26, 58, 92, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26, 58, 92, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+}
+
+/* Logo / Símbolo */
+.bat-logo {
+  position: relative;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.bat-symbol {
+  width: 120px;
+  height: 60px;
+  filter: drop-shadow(0 0 20px rgba(212, 160, 23, 0.6));
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.15) 0%, transparent 70%);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* Título */
+.app-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  color: #d4a017;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 0 30px rgba(212, 160, 23, 0.4);
+}
+
+.app-subtitle {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #6a7080;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 8px 0 24px;
+}
+
+/* Status bar */
+.status-bar {
+  margin-bottom: 32px;
+}
+
+/* Form */
+.login-form {
+  width: 100%;
+  max-width: 380px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6a7080;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+
+  ion-icon {
+    font-size: 14px;
+    color: #d4a017;
+  }
+}
+
+.bat-input {
+  --background: rgba(15, 15, 30, 0.9);
+  --border-color: rgba(26, 58, 92, 0.5);
+  --border-radius: 6px;
+  --color: #c0c8d8;
+  --placeholder-color: #3a3a5c;
+  --highlight-color-focused: #d4a017;
+  font-family: var(--font-body);
+  font-size: 16px;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    --border-color: #d4a017;
+  }
+}
+
+.login-btn {
+  margin-top: 12px;
+  height: 50px;
+  font-size: 14px;
+  --box-shadow: 0 0 20px rgba(212, 160, 23, 0.3);
+  animation: btn-pulse 2s ease-in-out infinite;
+}
+
+@keyframes btn-pulse {
+  0%, 100% { --box-shadow: 0 0 20px rgba(212, 160, 23, 0.3); }
+  50% { --box-shadow: 0 0 30px rgba(212, 160, 23, 0.6); }
+}
+
+/* Footer */
+.login-footer {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.footer-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #3a3a5c;
+  letter-spacing: 2px;
+}
+
+.scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.3), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}

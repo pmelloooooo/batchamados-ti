@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="flash-outline" class="header-icon"></ion-icon>
+      LIGAR BATSINAL
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content">
+  <div class="form-container">
+
+    <p class="section-label">// REGISTRO DE CHAMADO TÉCNICO</p>
+
+    <!-- Aviso se não há técnicos cadastrados -->
+    <div class="warning-box" *ngIf="tecnicosAtivos.length === 0">
+      <ion-icon name="warning-outline"></ion-icon>
+      <div>
+        <strong>Atenção!</strong>
+        <p>Nenhum técnico cadastrado. Cadastre um técnico antes de abrir um chamado.</p>
+      </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="person-outline"></ion-icon> SOLICITANTE *
+      </label>
+      <ion-input [(ngModel)]="solicitante" placeholder="Nome do solicitante" fill="outline" class="bat-input"></ion-input>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="business-outline"></ion-icon> SETOR
+      </label>
+      <ion-input [(ngModel)]="setor" placeholder="Setor do solicitante" fill="outline" class="bat-input"></ion-input>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="document-text-outline"></ion-icon> TÍTULO DO CHAMADO *
+      </label>
+      <ion-input [(ngModel)]="titulo" placeholder="Ex: Computador não liga" fill="outline" class="bat-input"></ion-input>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="chatbox-ellipses-outline"></ion-icon> DESCRIÇÃO DO PROBLEMA *
+      </label>
+      <ion-textarea [(ngModel)]="descricao" placeholder="Descreva o problema detalhadamente" fill="outline" class="bat-input" [rows]="4"></ion-textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="alert-circle-outline"></ion-icon> PRIORIDADE *
+      </label>
+      <ion-select [(ngModel)]="prioridade" placeholder="Selecione a prioridade" interface="action-sheet" class="bat-select">
+        <ion-select-option *ngFor="let p of prioridades" [value]="p">{{ p }}</ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="calendar-outline"></ion-icon> DATA DE ABERTURA
+      </label>
+      <ion-input [(ngModel)]="dataAbertura" type="date" fill="outline" class="bat-input"></ion-input>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="construct-outline"></ion-icon> TÉCNICO RESPONSÁVEL *
+      </label>
+      <ion-select [(ngModel)]="tecnico" placeholder="Selecione o técnico" interface="action-sheet" class="bat-select"
+                  [disabled]="tecnicosAtivos.length === 0">
+        <ion-select-option *ngFor="let t of tecnicosAtivos" [value]="t.nome">{{ t.nome }} — {{ t.especialidade }}</ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="radio-button-on-outline"></ion-icon> STATUS
+      </label>
+      <ion-input value="Aberto" [readonly]="true" fill="outline" class="bat-input status-readonly"></ion-input>
+    </div>
+
+    <!-- Botão Salvar -->
+    <ion-button expand="block" class="bat-gold save-btn" (click)="salvar()" [disabled]="tecnicosAtivos.length === 0">
+      <ion-icon name="flash-outline" slot="start"></ion-icon>
+      ACIONAR BATSINAL
+    </ion-button>
+
+  </div>
+
+  <!-- Animação do Batsinal -->
+  <app-batsinal-animation *ngIf="mostrarBatsinal" (done)="onBatsinalDone()"></app-batsinal-animation>
+</ion-content>

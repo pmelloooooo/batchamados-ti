@@ -1,0 +1,7 @@
+{
+  "name": "batsinal-ti",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

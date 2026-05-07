@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-chamados" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="sync-outline" class="header-icon"></ion-icon>
+      ATUALIZAR STATUS
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content">
+  <div class="form-container" *ngIf="chamado">
+
+    <!-- Info do chamado -->
+    <div class="chamado-info-box">
+      <span class="chamado-id">CHAMADO #{{ chamado.id }}</span>
+      <h3 class="chamado-titulo">{{ chamado.titulo }}</h3>
+      <p class="chamado-solicitante">Solicitante: {{ chamado.solicitante }}</p>
+    </div>
+
+    <p class="section-label">// ATUALIZAÇÃO DE STATUS</p>
+
+    <!-- Formulário -->
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="radio-button-on-outline"></ion-icon> NOVO STATUS
+      </label>
+      <ion-select [(ngModel)]="novoStatus" placeholder="Selecione o status" interface="action-sheet" class="bat-select">
+        <ion-select-option *ngFor="let s of statusOptions" [value]="s">{{ s }}</ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        <ion-icon name="reader-outline"></ion-icon> OBSERVAÇÃO DO ATENDIMENTO
+      </label>
+      <ion-textarea [(ngModel)]="observacao" placeholder="Adicione uma observação sobre o atendimento..." fill="outline" class="bat-input" [rows]="5"></ion-textarea>
+    </div>
+
+    <!-- Botões -->
+    <div class="form-actions">
+      <ion-button expand="block" class="bat-gold" (click)="salvar()">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        SALVAR ATUALIZAÇÃO
+      </ion-button>
+      <ion-button expand="block" class="bat-primary" (click)="voltar()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        VOLTAR
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,109 @@
+.form-content {
+  --background: #0a0a14;
+}
+
+.form-container {
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header-icon {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6a7080;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.warning-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(212, 160, 23, 0.1);
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 8px;
+  margin-bottom: 20px;
+
+  ion-icon {
+    font-size: 24px;
+    color: #d4a017;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 12px;
+    color: #d4a017;
+    letter-spacing: 1px;
+  }
+
+  p {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: #c0c8d8;
+    margin: 4px 0 0;
+  }
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6a7080;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+
+  ion-icon {
+    font-size: 14px;
+    color: #d4a017;
+  }
+}
+
+.bat-input {
+  --background: rgba(15, 15, 30, 0.9);
+  --border-color: rgba(26, 58, 92, 0.5);
+  --border-radius: 6px;
+  --color: #c0c8d8;
+  --placeholder-color: #3a3a5c;
+  --highlight-color-focused: #d4a017;
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.bat-select {
+  --background: rgba(15, 15, 30, 0.9);
+  --border-color: rgba(26, 58, 92, 0.5);
+  --border-radius: 6px;
+  color: #c0c8d8;
+  font-family: var(--font-body);
+  font-size: 15px;
+  border: 1px solid rgba(26, 58, 92, 0.5);
+  border-radius: 6px;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.status-readonly {
+  --color: #2fdf75;
+  opacity: 0.8;
+}
+
+.save-btn {
+  margin-top: 24px;
+  height: 50px;
+  font-size: 14px;
+}

@@ -1,0 +1,270 @@
+/* ============================================
+   ANIMAÇÃO DO BATSINAL
+   ============================================ */
+
+.batsinal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: overlayFadeIn 0.5s ease-out;
+  overflow: hidden;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Feixe de luz subindo como holofote */
+.light-beam {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 0;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 200, 0.9),
+    rgba(212, 160, 23, 0.6),
+    rgba(212, 160, 23, 0.2),
+    transparent
+  );
+  animation: beamGrow 1.2s ease-out 0.3s forwards;
+  filter: blur(2px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 100%;
+    background: linear-gradient(
+      to top,
+      rgba(212, 160, 23, 0.15),
+      rgba(212, 160, 23, 0.05),
+      transparent
+    );
+    clip-path: polygon(35% 100%, 65% 100%, 100% 0%, 0% 0%);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 100%;
+    background: linear-gradient(
+      to top,
+      rgba(212, 160, 23, 0.08),
+      rgba(212, 160, 23, 0.02),
+      transparent
+    );
+    clip-path: polygon(30% 100%, 70% 100%, 100% 0%, 0% 0%);
+  }
+}
+
+@keyframes beamGrow {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+/* Partículas de poeira no feixe de luz */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(212, 160, 23, 0.6);
+  border-radius: 50%;
+  animation: particleFloat 3s linear infinite;
+  opacity: 0;
+
+  &:nth-child(1)  { left: 46%; top: 25%; animation-delay: 0.2s; animation-duration: 3s; }
+  &:nth-child(2)  { left: 47%; top: 55%; animation-delay: 0.4s; animation-duration: 4s; }
+  &:nth-child(3)  { left: 48%; top: 15%; animation-delay: 0.6s; animation-duration: 3.5s; }
+  &:nth-child(4)  { left: 49%; top: 70%; animation-delay: 0.8s; animation-duration: 4.5s; }
+  &:nth-child(5)  { left: 50%; top: 40%; animation-delay: 1.0s; animation-duration: 3s; }
+  &:nth-child(6)  { left: 51%; top: 80%; animation-delay: 1.2s; animation-duration: 5s; }
+  &:nth-child(7)  { left: 52%; top: 30%; animation-delay: 1.4s; animation-duration: 3.5s; }
+  &:nth-child(8)  { left: 53%; top: 60%; animation-delay: 1.6s; animation-duration: 4s; }
+  &:nth-child(9)  { left: 54%; top: 20%; animation-delay: 1.8s; animation-duration: 4.5s; }
+  &:nth-child(10) { left: 55%; top: 50%; animation-delay: 2.0s; animation-duration: 3s; }
+  &:nth-child(11) { left: 48%; top: 45%; animation-delay: 2.2s; animation-duration: 5s; }
+  &:nth-child(12) { left: 52%; top: 65%; animation-delay: 2.4s; animation-duration: 3.5s; }
+}
+
+@keyframes particleFloat {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-100px); }
+}
+
+/* Símbolo do morcego */
+.bat-signal-icon {
+  position: relative;
+  z-index: 2;
+  animation: batAppear 0.8s ease-out 1.5s both;
+}
+
+.bat-svg {
+  width: 160px;
+  height: 80px;
+  filter: drop-shadow(0 0 30px rgba(212, 160, 23, 0.8))
+          drop-shadow(0 0 60px rgba(212, 160, 23, 0.4));
+}
+
+.signal-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 160, 23, 0.2) 0%,
+    rgba(212, 160, 23, 0.05) 40%,
+    transparent 70%
+  );
+  animation: glowPulse 2s ease-in-out infinite 1.5s;
+}
+
+@keyframes batAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+    filter: brightness(3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+}
+
+/* Textos */
+.batsinal-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 30px;
+  animation: textSlideUp 0.6s ease-out 2s both;
+}
+
+.batsinal-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #d4a017;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow:
+    0 0 20px rgba(212, 160, 23, 0.8),
+    0 0 40px rgba(212, 160, 23, 0.4),
+    0 0 80px rgba(212, 160, 23, 0.2);
+}
+
+.batsinal-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: #8a8a9a;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+@keyframes textSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Anéis de sinal pulsantes */
+.signal-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 50%;
+  animation: ringExpand 3s ease-out infinite 1.8s;
+  opacity: 0;
+}
+
+.ring-1 {
+  width: 100px;
+  height: 100px;
+  animation-delay: 1.8s;
+}
+
+.ring-2 {
+  width: 100px;
+  height: 100px;
+  animation-delay: 2.3s;
+}
+
+.ring-3 {
+  width: 100px;
+  height: 100px;
+  animation-delay: 2.8s;
+}
+
+@keyframes ringExpand {
+  0% {
+    width: 100px;
+    height: 100px;
+    opacity: 0.6;
+  }
+  100% {
+    width: 400px;
+    height: 400px;
+    opacity: 0;
+  }
+}

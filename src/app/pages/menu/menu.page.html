@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <ion-icon name="shield-outline" class="header-icon"></ion-icon>
+      BATCOMPUTADOR
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="menu-content" [fullscreen]="true">
+  <div class="menu-container">
+
+    <!-- Painel de status -->
+    <div class="status-panel">
+      <div class="status-item">
+        <span class="bat-indicator">SISTEMA ONLINE</span>
+      </div>
+      <div class="status-item">
+        <span class="bat-indicator">CENTRAL ATIVA</span>
+      </div>
+      <div class="status-item">
+        <span class="bat-indicator">MODO ATENDIMENTO</span>
+      </div>
+    </div>
+
+    <!-- Contadores rápidos -->
+    <div class="quick-stats">
+      <div class="stat-box">
+        <span class="stat-number">{{ chamadosService.chamados.length }}</span>
+        <span class="stat-label">CHAMADOS</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">{{ chamadosService.tecnicos.length }}</span>
+        <span class="stat-label">TÉCNICOS</span>
+      </div>
+    </div>
+
+    <!-- Grid de menu -->
+    <div class="menu-grid">
+      <div class="menu-card"
+           *ngFor="let item of menuItems"
+           (click)="navigateTo(item.route)"
+           [style.--card-accent]="item.color">
+        <div class="card-icon-wrapper">
+          <ion-icon [name]="item.icon"></ion-icon>
+        </div>
+        <div class="card-info">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.subtitle }}</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="card-arrow"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Botão Sair -->
+    <div class="logout-section">
+      <ion-button expand="block" class="bat-danger logout-btn" (click)="sair()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        SAIR DO SISTEMA
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,286 @@
+/*
+ * BatSinal TI — Global Styles
+ * Tema Batcomputador: escuro, tecnológico, futurista
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* ============================================
+   FONTE GOOGLE - Orbitron (futurista)
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ============================================
+   VARIÁVEIS GLOBAIS DO BATCOMPUTADOR
+   ============================================ */
+:root {
+  --bat-dark: #0a0a14;
+  --bat-dark-alt: #0d0d1a;
+  --bat-panel: #0f0f1e;
+  --bat-border: #1a3a5c;
+  --bat-blue: #0e4d92;
+  --bat-blue-light: #1e6fc2;
+  --bat-gold: #d4a017;
+  --bat-gold-light: #f0c040;
+  --bat-text: #c0c8d8;
+  --bat-text-dim: #6a7080;
+  --bat-glow: 0 0 15px rgba(26, 58, 92, 0.6);
+  --bat-glow-gold: 0 0 15px rgba(212, 160, 23, 0.4);
+  --bat-neon-blue: 0 0 8px rgba(14, 77, 146, 0.8), 0 0 20px rgba(14, 77, 146, 0.3);
+  --bat-neon-gold: 0 0 8px rgba(212, 160, 23, 0.8), 0 0 20px rgba(212, 160, 23, 0.3);
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+/* ============================================
+   ESTILOS GLOBAIS
+   ============================================ */
+* {
+  font-family: var(--font-body);
+}
+
+body {
+  background: var(--bat-dark);
+  color: var(--bat-text);
+}
+
+/* Header estilo central de operações */
+ion-toolbar {
+  --background: var(--bat-dark-alt);
+  --border-color: var(--bat-border);
+  --color: var(--bat-gold);
+  border-bottom: 1px solid var(--bat-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+ion-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 16px;
+}
+
+ion-back-button {
+  --color: var(--bat-gold);
+}
+
+/* Cards com bordas brilhantes estilo holograma */
+ion-card {
+  --background: var(--bat-panel);
+  border: 1px solid rgba(26, 58, 92, 0.5);
+  border-radius: 8px;
+  box-shadow: var(--bat-glow);
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: var(--bat-gold);
+    box-shadow: var(--bat-glow-gold);
+  }
+}
+
+ion-card-header {
+  padding-bottom: 8px;
+}
+
+ion-card-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bat-gold);
+  letter-spacing: 1px;
+}
+
+ion-card-subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--bat-text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+ion-card-content {
+  color: var(--bat-text);
+  font-size: 14px;
+}
+
+/* Inputs estilo terminal */
+ion-input, ion-textarea, ion-select {
+  --background: rgba(10, 10, 20, 0.8);
+  --color: var(--bat-text);
+  --placeholder-color: var(--bat-text-dim);
+  --border-color: var(--bat-border);
+  font-family: var(--font-body) !important;
+}
+
+ion-item {
+  --background: transparent;
+  --color: var(--bat-text);
+  --border-color: rgba(26, 58, 92, 0.3);
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+ion-label {
+  font-family: var(--font-body) !important;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Botões estilo sistema tático */
+ion-button {
+  --border-radius: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+ion-button.bat-primary {
+  --background: linear-gradient(135deg, #1a3a5c, #0e4d92);
+  --background-hover: #1e6fc2;
+  --box-shadow: 0 0 12px rgba(14, 77, 146, 0.4);
+}
+
+ion-button.bat-gold {
+  --background: linear-gradient(135deg, #d4a017, #b8860b);
+  --color: #0a0a14;
+  --background-hover: #f0c040;
+  --box-shadow: 0 0 12px rgba(212, 160, 23, 0.4);
+}
+
+ion-button.bat-danger {
+  --background: linear-gradient(135deg, #8b0000, #ff4961);
+  --box-shadow: 0 0 12px rgba(255, 73, 97, 0.3);
+}
+
+/* Badges */
+ion-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bat-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bat-border);
+  border-radius: 3px;
+}
+
+/* ============================================
+   CLASSES UTILITÁRIAS
+   ============================================ */
+.bat-section-title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--bat-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 16px 16px 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+}
+
+.bat-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--bat-text-dim);
+  letter-spacing: 1px;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2fdf75;
+    box-shadow: 0 0 6px rgba(47, 223, 117, 0.6);
+    animation: pulse-dot 2s infinite;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Prioridade badges com cores */
+.prioridade-baixa {
+  --background: #0e4d92;
+  color: #fff;
+}
+.prioridade-media {
+  --background: #d4a017;
+  color: #000;
+}
+.prioridade-alta {
+  --background: #e65100;
+  color: #fff;
+}
+.prioridade-urgente {
+  --background: #d32f2f;
+  color: #fff;
+}
+
+/* Status badges */
+.status-aberto {
+  --background: #1a3a5c;
+  color: #7eb8ff;
+}
+.status-em-atendimento {
+  --background: #4a3800;
+  color: #ffc409;
+}
+.status-concluido {
+  --background: #1a4a2a;
+  color: #2fdf75;
+}
+.status-cancelado {
+  --background: #4a1a1a;
+  color: #ff4961;
+}
+
+/* Animação de scan line */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
